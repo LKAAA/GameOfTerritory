@@ -1,12 +1,16 @@
-# GameOfTerritory
+# The Game Of Territory
 
-**Built with:** Unreal Engine 5 · Blueprints · Git
+**Built with:** Unreal Engine 5 · Blueprints · C++ · Git
 
 The Game of Territory is a dark fantasy story based game. As you sit in the dark corner of a tavern, a stranger walks up to you and invites you to play a game called Territory. He seems friendly enough as he teaches you how to play, but things quickly take a twist for the worst as he implores you to begin betting more and more on each game.
 
 ## Gameplay Previews
 
-Coming soon
+[![V0.1 Full Gameplay Video](https://www.youtube.com/embed/jpFznfOEja4?si=1h6Stos7wndwVFv6)](https://www.youtube.com/embed/jpFznfOEja4?si=1h6Stos7wndwVFv6)
+
+<img width="426" height="240" alt="TerritoryVisuals" src="https://github.com/user-attachments/assets/b48a8b63-a25f-4284-ac23-461c7b6c1156" />
+
+*A quick look at the visuals of the game*
 
 ---
 
