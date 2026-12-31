@@ -4,23 +4,52 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "DiaTypes.h"
 #include "DialogueComponent.generated.h"
 
-UCLASS()
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDialogueStepStarted, int32, StepIndex, const FDialogueStep&, StepData);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDialogueFlagChanged, FName, FlagName, bool, bNewValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDialogueEnded);
+
+UCLASS(ClassGroup = (Custom), Blueprintable)
 class GAMEOFTERRITORY_API ADialogueComponent : public AActor
 {
 	GENERATED_BODY()
-	
-public:	
-	// Sets default values for this actor's properties
+
+public:
 	ADialogueComponent();
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dialogue")
+	TObjectPtr<UDataTable> DialogueTable;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Dialogue|State")
+	int32 CurrentStepIndex = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue|State")
+	TMap<FName, bool> DialogueFlags;
+
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue|Events")
+	FOnDialogueStepStarted OnDialogueStepStarted;
+
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue|Events")
+	FOnDialogueFlagChanged OnDialogueFlagChanged;
+
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue|Events")
+	FOnDialogueEnded OnDialogueEnded;
+
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void StartDialogueAtStep(int32 StartIndex = 0);
+
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void AdvanceStep();
+
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void SetDialogueFlag(FName FlagName, bool bValue);
+
+	UFUNCTION(BlueprintPure, Category = "Dialogue")
+	bool GetDialogueFlag(FName FlagName) const;
+
 protected:
-	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-
-public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
+	void ExecuteStep(int32 StepIndex);
 };
